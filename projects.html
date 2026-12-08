@@ -3,9 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gopinath Kumar - Projects</title>
+    <title>Gopinath Kumar - Program Delivery &amp; Case Studies</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        #projects .work-container {
+            align-items: flex-start;
+        }
+        #projects .job-panel h3 {
+            margin-bottom: 8px;
+        }
+        .case-study-intro {
+            color: var(--slate);
+            margin: 0 0 22px;
+        }
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .case-study-card {
+            background: var(--lightNavy);
+            border: 1px solid rgba(100, 255, 218,  0.16);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .case-study-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--green);
+        }
+        .case-study-card h4 {
+            color: var(--lightestSlate);
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 0 0 14px;
+        }
+        .case-study-impact {
+            color: var(--green);
+            font-weight: 600;
+            margin: 0 0 14px;
+        }
+        .case-study-detail {
+            color: var(--slate);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 12px;
+        }
+        .case-study-detail:last-child {
+            margin-bottom: 0;
+        }
+        .case-study-detail strong {
+            color: var(--lightestSlate);
+        }
+        @media (max-width: 700px) {
+            #projects .work-container {
+                flex-direction: column;
+                gap: 22px;
+            }
+            #projects .company-tabs {
+                flex-direction: row;
+                width: 100%;
+                overflow-x: auto;
+                border-left: 0;
+                border-bottom: 2px solid var(--lightNavy);
+            }
+            #projects .tab-item {
+                white-space: nowrap;
+                border-left: 0;
+                border-bottom: 2px solid transparent;
+                margin: 0 0 -2px;
+            }
+            #projects .tab-item:hover,
+            #projects .tab-item.active {
+                border-left-color: transparent;
+                border-bottom-color: var(--green);
+            }
+            .case-study-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header><div class="container">
@@ -13,38 +91,84 @@
         <div class="header-content">
             <div class="header-logo"><div class="hexagon-logo-small"><div class="hexagon-small"><span class="hexagon-text-small">GK</span></div></div></div>
             <nav class="primary-nav">
-                <ul class="nav-list"><li><a href="index.html"><span class="nav-number">01.</span> Home</a></li><li><a href="about.html"><span class="nav-number">02.</span> About</a></li><li><a href="work.html"><span class="nav-number">03.</span> Experience</a></li><li><a href="projects.html"><span class="nav-number">04.</span> Work</a></li><li><a href="contact.html"><span class="nav-number">05.</span> Contact</a></li></ul>
+                <ul class="nav-list">
+                    <li><a href="index.html"><span class="nav-number">01.</span> Home</a></li>
+                    <li><a href="about.html"><span class="nav-number">02.</span> About</a></li>
+                    <li><a href="work.html"><span class="nav-number">03.</span> Experience</a></li>
+                    <li><a href="projects.html"><span class="nav-number">04.</span> Work</a></li>
+                    <li><a href="contact.html"><span class="nav-number">05.</span> Contact</a></li>
+                </ul>
                 <a class="btn-outline" href="https://docs.google.com/document/d/1fZMzZUBeTYLg4aQhrSg488pAgfLSXDDg/view" target="_blank" rel="noopener noreferrer">Resume</a>
             </nav>
         </div>
     </div></header>
     <main>
         <section id="projects" class="section"><div class="container">
-            <h2><span class="section-number">04.</span> Projects I've Worked On</h2>
+            <h2><span class="section-number">04.</span> Program Delivery &amp; Case Studies</h2>
             <div class="work-container">
-                <div class="company-tabs">
-                    <div class="tab-item active" data-company="corestack-projects">CoreStack</div>
-                    <div class="tab-item" data-company="freightify-projects">Freightify</div>
-                    <div class="tab-item" data-company="amazon-projects">Amazon</div>
+                <div class="company-tabs" role="tablist" aria-label="Company case studies">
+                    <div class="tab-item active" data-company="corestack-projects" role="tab" aria-selected="true" tabindex="0">CoreStack</div>
+                    <div class="tab-item" data-company="freightify-projects" role="tab" aria-selected="false" tabindex="0">Freightify</div>
+                    <div class="tab-item" data-company="amazon-projects" role="tab" aria-selected="false" tabindex="0">Amazon</div>
                 </div>
                 <div class="job-content">
-                    <div class="job-panel active" id="corestack-projects">
-                        <h3>Projects @ <span class="company-highlight">CoreStack</span></h3>
-                        <ul class="job-details"><li>FinOps</li><li>CloudOps</li><li>AI Agents Hub</li></ul>
+                    <div class="job-panel active" id="corestack-projects" role="tabpanel">
+                        <h3>Release Governance &amp; Cloud SaaS Programs · <span class="company-highlight">CoreStack</span></h3>
+                        <div class="case-study-grid">
+                            <article class="case-study-card">
+                                <h4>Multi-Cloud FinOps &amp; CloudOps, AI Agents Hub Release Governance</h4>
+                                <p class="case-study-impact">Impact: 99.95% Release Reliability · Unified Engineering, QA &amp; GTM Cadence</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Owned end-to-end release lifecycles across FinOps, CloudOps, and AI Agents Hub; instituted risk-based Go/No-Go readiness gates, master release calendars, and UAT/GTM launch alignment.</p>
+                            </article>
+                            <article class="case-study-card">
+                                <h4>Zero-Downtime VM-to-Kubernetes (AKS) Production Migration</h4>
+                                <p class="case-study-impact">Impact: Zero Customer SLA Breaches · 30% Faster Rollbacks</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Orchestrated phased wave migrations across DevOps, QA, and Product; enforced automated canary gates, rollback drills, and stateful database isolation prior to service cutover.</p>
+                            </article>
+                            <article class="case-study-card">
+                                <h4>Playwright Observability Pipeline - UI &amp; API</h4>
+                                <p class="case-study-impact">Impact: -65% Defect Triage Time · Real-Time Release Telemetry</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Coordinated cross-functional delivery for AI Agents Hub evaluation environments while integrating automated Playwright metrics into InfluxDB/Grafana dashboards for data-driven Go/No-Go sign-offs.</p>
+                            </article>
+                        </div>
                     </div>
-                    <div class="job-panel" id="freightify-projects">
-                        <h3>Projects @ <span class="company-highlight">Freightify</span></h3>
-                        <ul class="job-details">
-                            <li>Pricing Management System - Web, Mobile Apps &amp; API Services</li>
-                            <li>Data Processing System (Desktop version)</li>
-                            <li>Data Engineering &amp; Analytics</li>
-                            <li>Rate Process Automation (Data Ingestion &amp; Integration)</li>
-                            <li>API &amp; third-party integrations</li>
-                        </ul>
+                    <div class="job-panel" id="freightify-projects" role="tabpanel">
+                        <h3>Horizontal Engineering &amp; Platform Scale · <span class="company-highlight">Freightify</span></h3>
+                        <div class="case-study-grid">
+                            <article class="case-study-card">
+                                <h4>Enterprise Cloud &amp; Data Analytics Cost Optimization (~$6M/Year Savings)</h4>
+                                <p class="case-study-impact">Impact: ~$6M Annual Cost Reduction · Cross-Cloud &amp; Product Governance</p>
+                                <p class="case-study-detail"><strong>Scope:</strong> Spearheaded company-wide cost optimization across all cloud infrastructure and product initiatives, including a large-scale Data Analytics platform migration.</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Partnered with CloudOps, Data Engineering, and Product leads to right-size compute/storage footprints, eliminate idle cloud spend, and execute a zero-disruption Data Analytics migration—delivering ~$6M in annualized run-rate savings while maintaining platform SLAs.</p>
+                            </article>
+                            <article class="case-study-card">
+                                <h4>Horizontal Engineering Governance (DevOps, QA, Data &amp; Support)</h4>
+                                <p class="case-study-impact">Impact: 4 Engineering Functions Aligned · Predictable Sprint-to-Production Delivery</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Led horizontal technical teams and Team Leads to standardize CI/CD pipelines, incident post-mortems, and cross-team dependency tracking across global SaaS freight modules.</p>
+                            </article>
+                            <article class="case-study-card">
+                                <h4>Data Pipeline &amp; Automation Reliability Scaling</h4>
+                                <p class="case-study-impact">Impact: Higher Data Ingestion SLA · Automated Regression Coverage</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Drove SLA governance across ETL/data engineering workflows and expanded automated QA gating to prevent customer-facing pricing and rate-engine regressions.</p>
+                            </article>
+                        </div>
                     </div>
-                    <div class="job-panel" id="amazon-projects">
-                        <h3>Projects @ <span class="company-highlight">Amazon</span></h3>
-                        <ul class="job-details"><li>Amazon Relay - Transport Management System</li><li>Amazon Kindle (eBook) - Tablet and Mobile Apps</li><li>Amazon Kindle (eBook) - Desktop</li></ul>
+                    <div class="job-panel" id="amazon-projects" role="tabpanel">
+                        <h3>Quality Engineering &amp; Release Readiness · <span class="company-highlight">Amazon</span></h3>
+                        <div class="case-study-grid">
+                            <article class="case-study-card">
+                                <h4>Zero-Defect Feature Delivery &amp; Bug Bash Governance</h4>
+                                <p class="case-study-impact">Impact: Zero Post-Launch Defects · Cross-Functional Sign-Off Readiness</p>
+                                <p class="case-study-detail"><strong>Scope:</strong> Owned end-to-end quality readiness and structured Bug Bash execution across high-visibility feature launches.</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Organized multi-team Bug Bashes uniting Engineering, QA, and Product to surface edge-case defects prior to release cutover; enforced strict exit criteria and root-cause triage so features shipped with zero customer-facing bugs.</p>
+                            </article>
+                            <article class="case-study-card">
+                                <h4>End-to-End QA Engineering (Functional, Non-Functional &amp; Automation)</h4>
+                                <p class="case-study-impact">Impact: High Regression Coverage · Scalable Release Validation</p>
+                                <p class="case-study-detail"><strong>Scope:</strong> Drove comprehensive validation across functional workflows, non-functional testing (performance, load, and reliability), and automated regression suites.</p>
+                                <p class="case-study-detail"><strong>Execution:</strong> Integrated automated test suites and non-functional quality benchmarks into CI/CD pipelines, reducing manual verification cycles and ensuring enterprise-grade production stability at Amazon scale.</p>
+                            </article>
+                        </div>
                     </div>
                 </div>
             </div>
